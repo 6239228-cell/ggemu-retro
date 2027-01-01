@@ -29,6 +29,19 @@ export default { async fetch(req, env, ctx) {
     const r = await env.ASSETS.fetch(req);
     if (r.status !== 404) return r;
   }
+  if (req.method === "GET" && !url.pathname.includes("/play")) {
+    const cache = caches.default;
+    const hit = await cache.match(req);
+    if (hit) return hit;
+    const res = await server.fetch(req, env, ctx);
+    if (res.status === 200) {
+      const copy = new Response(res.clone().body, res);
+      copy.headers.set("Cache-Control", "public, max-age=60, s-maxage=600, stale-while-revalidate=86400");
+      ctx.waitUntil(cache.put(req, copy.clone()));
+      return copy;
+    }
+    return res;
+  }
   return server.fetch(req, env, ctx);
 } };
 `);
