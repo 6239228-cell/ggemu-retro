@@ -30,7 +30,7 @@ const config = defineConfig({
   resolve: { tsconfigPaths: true },
   plugins: [
     cloudflareWorkersClientShim(),
-    cloudflare({ viteEnvironment: { name: 'ssr' } }),
+    cloudflare({ configPath: './wrangler.worker.jsonc', viteEnvironment: { name: 'ssr' } }),
     tanstackStart(),
     tailwindcss(),
     viteReact(),
