@@ -1,0 +1,9 @@
+{
+  "name": "ggemu-retro",
+  "main": "src/server.ts",
+  "pages_build_output_dir": "dist/client",
+  "compatibility_date": "2026-07-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "keep_vars": true,
+  "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": true, "head_sampling_rate": 1 } }
+}
