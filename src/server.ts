@@ -1,1 +1,12 @@
-export default {  fetch() {    return new Response('HELLO_WORKER_OK')  },}
+import handler, { createServerEntry } from '@tanstack/react-start/server-entry'
+
+export default createServerEntry({
+  fetch(request) {
+    return handler.fetch(request)
+  },
+})
+
+
+
+
+
