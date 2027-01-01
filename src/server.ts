@@ -1,8 +1,10 @@
-export default {
-  fetch() {
-    return new Response('HELLO_WORKER_OK', { headers: { 'content-type': 'text/plain; charset=utf-8' } })
+import handler, { createServerEntry } from '@tanstack/react-start/server-entry'
+
+export default createServerEntry({
+  fetch(request) {
+    return handler.fetch(request)
   },
-}
+})
 
 
 
