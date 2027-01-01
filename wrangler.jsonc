@@ -4,8 +4,13 @@
   "keep_vars": true,
   "compatibility_date": "2026-07-01",
   "compatibility_flags": ["nodejs_compat"],
-  "main": "src/server.ts",
-  "assets": {
-    "directory": "dist/client"
-  }
+  "main": "src/server.ts"
 }
+
+
+
+
+
+
+
+
