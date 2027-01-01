@@ -1,0 +1,12 @@
+{
+  "name": "ggemu-retro",
+  "main": "src/server.ts",
+  "compatibility_date": "2026-07-01",
+  "compatibility_flags": ["nodejs_compat"]
+}
+
+
+
+
+
+
